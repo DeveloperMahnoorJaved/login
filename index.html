@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>glassmorphism · 2026 login</title>
+  <!-- modern typeface: Inter (similar to Poppins/Inter style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #7b2ff7 0%, #f57bff 45%, #ffb3aa 80%, #ffdbb5 100%);
+      /* soft purple → pink → soft orange gradient */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* abstract blurred gradient blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.7;
+      z-index: 0;
+      animation: float 20s infinite alternate ease-in-out;
+    }
+
+    .blob-1 {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle at 30% 30%, #ff99cc, #b380ff);
+      top: -120px;
+      left: -100px;
+      animation-duration: 25s;
+    }
+
+    .blob-2 {
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle at 70% 40%, #ffc3a0, #ff6f91);
+      bottom: -150px;
+      right: -80px;
+      animation-duration: 22s;
+      opacity: 0.6;
+    }
+
+    .blob-3 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle at 20% 80%, #a8edea, #fed6e3);
+      top: 40%;
+      left: 60%;
+      transform: translateX(-50%);
+      filter: blur(100px);
+      opacity: 0.5;
+      animation-duration: 18s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+
+    /* main card — glassmorphism */
+    .glass-card {
+      position: relative;
+      z-index: 10;
+      width: 460px;
+      max-width: 92%;
+      padding: 2.8rem 2.2rem 2.8rem 2.2rem;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px) saturate(180%);
+      -webkit-backdrop-filter: blur(15px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 36px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      transition: transform 0.3s ease, box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 40px 60px rgba(0, 0, 0, 0.25), 0 0 0 1.5px rgba(255, 255, 255, 0.25) inset;
+      transform: scale(1.01);
+    }
+
+    /* heading */
+    .glass-card h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+      color: white;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      line-height: 1.2;
+    }
+
+    /* floating label groups */
+    .input-group {
+      position: relative;
+      margin-top: 2.2rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 22px;
+      padding: 1.1rem 1.5rem 0.6rem 1.5rem; /* extra top padding for floating label */
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: white;
+      outline: none;
+      transition: border 0.25s ease, background 0.25s, box-shadow 0.25s;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .input-group input:focus {
+      border-color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 1.5rem;
+      top: 0.9rem;
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+      transition: 0.2s ease-out;
+      background: transparent;
+      padding: 0 4px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* float effect */
+    .input-group input:focus ~ label,
+    .input-group input:not(:placeholder-shown) ~ label {
+      top: -0.4rem;
+      left: 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: white;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      border-radius: 30px;
+      padding: 0.15rem 1rem;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* hide placeholder (only used for float) */
+    .input-group input::placeholder {
+      color: transparent;
+    }
+
+    /* remember me & forgot row */
+    .row-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.8rem 0 2.5rem;
+    }
+
+    /* stylish checkbox */
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 400;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-wrapper input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.3rem;
+      height: 1.3rem;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .checkbox-wrapper input[type="checkbox"]:checked {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 8px #fff8;
+    }
+
+    .checkbox-wrapper input[type="checkbox"]:checked::after {
+      content: "✓";
+      font-size: 1rem;
+      font-weight: 700;
+      color: #7b2ff7;
+      display: block;
+      line-height: 1;
+    }
+
+    .checkbox-wrapper input[type="checkbox"]:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+
+    /* forgot password link */
+    .forgot-link {
+      color: white;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: 0.25s;
+      letter-spacing: 0.2px;
+    }
+
+    .forgot-link:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255,255,255,0.7);
+      box-shadow: 0 4px 12px rgba(255,255,255,0.2);
+    }
+
+    /* gradient login button */
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #c56cf0, #ff85b3, #ffb347);
+      background-size: 200% 200%;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255,255,255,0.4);
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+
+    .login-btn:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 0 25px #ffb6c1, 0 0 45px #b28bff, 0 12px 30px -5px black;
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 20px -3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* optional subtle extra text */
+    .footer-note {
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 1.5rem;
+    }
+
+    .footer-note a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .footer-note a:hover {
+      border-bottom-color: white;
+    }
+
+    /* spacing & clean adjustments */
+    .input-group:first-of-type {
+      margin-top: 2.5rem;
+    }
+
+    /* mobile fine-tune */
+    @media (max-width: 480px) {
+      .glass-card {
+        padding: 2.2rem 1.5rem;
+        border-radius: 30px;
+      }
+      .glass-card h2 {
+        font-size: 2.1rem;
+      }
+      .row-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- abstract blurred gradient blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- glass card (center) -->
+  <div class="glass-card">
+    <h2>Welcome back</h2>
+    
+    <!-- email input with floating label -->
+    <div class="input-group">
+      <input type="email" id="email" placeholder="email@example.com" autocomplete="off">
+      <label for="email">Email</label>
+    </div>
+
+    <!-- password input with floating label -->
+    <div class="input-group">
+      <input type="password" id="password" placeholder="··········" autocomplete="off">
+      <label for="password">Password</label>
+    </div>
+
+    <!-- remember me & forgot password row -->
+    <div class="row-flex">
+      <label class="checkbox-wrapper">
+        <input type="checkbox" checked> <!-- 'checked' just for demo style -->
+        <span>Remember me</span>
+      </label>
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </div>
+
+    <!-- gradient login button with hover glow -->
+    <button class="login-btn">Log in</button>
+
+    <!-- optional minimal footer to keep premium feel (no signup here to stay minimal) -->
+    <div class="footer-note">
+      <span>Don't have an account? <a href="#">Sign up</a></span>
+    </div>
+  </div>
+
+  <!-- tiny extra smoothness: input values stay floated because of placeholder trick (no JS needed) 
+       We prefill nothing, but user interaction works fine. If you'd like to see the effect 
+       immediately, you can prepopulate via value="demo" but we keep it clean. -->
+</body>
+</html>
+</body>
+</html>
